@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#176b57"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Green Hesab"><link rel="manifest" href="./manifest.json"><link rel="icon" href="./icons/icon-192.png" type="image/png"><link rel="apple-touch-icon" href="./icons/icon-192.png">
+<title>Green Hesab | حسابداری ساده رستوران</title>
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--ink:#172033;--muted:#667085;--line:#e6eaf0;--brand:#176b57;--brand2:#e7f4ef;--red:#b42318;--gold:#9a6700}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.7}
+header{background:linear-gradient(120deg,#124d40,#21866c);color:#fff;padding:20px 18px}
+.wrap{max-width:1120px;margin:auto;padding:0 16px}
+.brand{display:flex;align-items:center;gap:14px}
+.brand-logo{width:68px;height:68px;flex:0 0 68px;border-radius:50%;background:#f4fff9;border:3px solid #b9ead1;display:grid;place-items:center;box-shadow:0 5px 18px #063d2d55}
+.brand-logo svg{width:54px;height:54px}
+.brand-copy h1{margin:0;font-size:26px;letter-spacing:.3px}
+.brand-copy p{margin:3px 0 0;color:#d9eee8;font-size:13px}
+@media(max-width:430px){.brand-logo{width:58px;height:58px;flex-basis:58px}.brand-logo svg{width:47px;height:47px}.brand-copy h1{font-size:22px}}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+button,.tab{border:0;border-radius:10px;padding:10px 15px;font:inherit;cursor:pointer}
+.tab{background:#e8edf2;color:#344054}.tab.active{background:var(--brand);color:white}
+button.primary{background:var(--brand);color:white}button.soft{background:var(--brand2);color:var(--brand)}button.danger{background:#fff0ef;color:var(--red)}button.neutral{background:#eef1f5;color:#344054}
+main{padding-bottom:40px}.panel{display:none}.panel.active{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:12px 0;box-shadow:0 3px 14px #18223008}
+.card h2{font-size:18px;margin:0 0 14px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.field{display:flex;flex-direction:column;gap:5px}.field label{font-size:13px;color:#475467}
+input,select{width:100%;border:1px solid #d0d5dd;border-radius:9px;padding:10px;font:inherit;background:#fff;color:var(--ink);min-width:0}
+input:focus,select:focus{outline:2px solid #9bd4c3;border-color:var(--brand)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:right;padding:10px;border-bottom:1px solid var(--line);font-size:14px}th{background:#f8fafc;color:#475467}
+.table-wrap{overflow:auto}.muted{color:var(--muted);font-size:13px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat{background:#f8fafc;border:1px solid var(--line);padding:14px;border-radius:12px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:20px;margin-top:4px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.recipe-line{display:grid;grid-template-columns:2fr 1fr auto;gap:8px;margin:8px 0;align-items:center}
+.badge{background:#fff6db;color:#805b00;padding:3px 8px;border-radius:20px;font-size:12px}
+.empty{text-align:center;color:var(--muted);padding:24px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:1fr}.recipe-line{grid-template-columns:1fr 1fr}.recipe-line button{grid-column:1/-1}}
+@media(max-width:430px){.grid{grid-template-columns:1fr}header h1{font-size:21px}}
+@media print{header,nav,.actions,button{display:none!important}.panel{display:block!important}.card{box-shadow:none;break-inside:avoid}body{background:white}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand">
+<div class="brand-logo" aria-label="لوگوی گرین حساب">
+<svg viewBox="0 0 100 100" role="img" aria-label="Green Hesab math logo">
+  <circle cx="50" cy="50" r="46" fill="#16845d"/>
+  <circle cx="50" cy="50" r="39" fill="none" stroke="#bcebd2" stroke-width="2.5"/>
+  <text x="50" y="39" text-anchor="middle" font-size="24" font-weight="bold" fill="#ffffff">Σ</text>
+  <text x="50" y="67" text-anchor="middle" font-size="21" font-weight="bold" fill="#ffffff">÷ × +</text>
+  <circle cx="77" cy="22" r="5" fill="#f3d66b"/>
+</svg>
+</div>
+<div class="brand-copy"><h1>green hesab</h1><p>حسابداری ساده و هوشمند رستوران</p></div>
+</div></div></header>
+<main class="wrap">
+<nav>
+<button class="tab active" data-tab="dashboard">خلاصه حساب</button>
+<button class="tab" data-tab="materials">مواد</button>
+<button class="tab" data-tab="products">غذاها</button>
+<button class="tab" data-tab="expenses">هزینه‌ها</button>
+<button class="tab" data-tab="backup">پشتیبان‌گیری</button>
+</nav>
+<section id="dashboard" class="panel active">
+<div class="stats">
+<div class="stat"><small>تعداد مواد</small><strong id="sMaterials">۰</strong></div>
+<div class="stat"><small>تعداد آیتم‌های منو</small><strong id="sProducts">۰</strong></div>
+<div class="stat"><small>هزینه سربار هر پرس</small><strong id="sOverhead">۰ تومان</strong></div>
+</div>
+<div class="card"><div class="row"><h2>بهای تمام‌شده آیتم‌های منو</h2><button class="neutral" onclick="window.print()">چاپ گزارش</button></div>
+<div class="muted">سربار ماهانه (حقوق، آب، برق، گاز و ...) به تعداد کل پرس مورد انتظار در ماه تقسیم می‌شود و به هر آیتم اضافه می‌گردد.</div>
+<div class="table-wrap"><table><thead><tr><th>آیتم</th><th>مواد</th><th>سهم سربار</th><th>بهای تمام‌شده</th><th>قیمت فروش</th><th>سود تخمینی</th></tr></thead><tbody id="reportRows"></tbody></table></div>
+<div id="noProducts" class="empty">برای شروع، مواد و سپس آیتم‌های منو را اضافه کنید.</div>
+</div>
+<div class="card"><h2>روش محاسبه</h2><p class="muted">قیمت واحد ماده = قیمت خرید ÷ مقدار خرید. هزینه مواد هر غذا = مجموع مقدار مصرف‌شده × قیمت واحد هر ماده. سربار هر پرس = مجموع هزینه‌ها ÷ تعداد کل پرس قابل فروش در ماه. بهای تمام‌شده = هزینه مواد + سهم سربار.</p><p class="muted">توجه: برای محاسبه دقیق، واحد خرید و مصرف هر ماده را یکسان وارد کنید؛ مثلاً هر دو «گرم» یا هر دو «میلی‌لیتر».</p></div>
+</section>
+<section id="materials" class="panel">
+<div class="card"><h2>ثبت ماده اولیه</h2><div class="grid">
+<div class="field"><label>نام ماده</label><input id="mName" placeholder="مثلاً پنیر پیتزا"></div>
+<div class="field"><label>مقدار خرید</label><input id="mQty" type="number" min="0.001" step="any" placeholder="مثلاً ۱۰۰۰"></div>
+<div class="field"><label>واحد</label><select id="mUnit"><option>گرم</option><option>کیلوگرم</option><option>میلی‌لیتر</option><option>لیتر</option><option>عدد</option><option>بسته</option><option>سایر</option></select></div>
+<div class="field"><label>قیمت کل خرید (تومان)</label><input id="mPrice" type="number" min="0" step="any" placeholder="مثلاً ۲۵۰۰۰۰"></div>
+</div><div class="actions"><button class="primary" onclick="addMaterial()">ذخیره ماده اولیه</button><span class="muted" id="mEditHint"></span></div></div>
+<div class="card"><h2>فهرست مواد</h2><div class="table-wrap"><table><thead><tr><th>نام</th><th>مقدار خرید</th><th>واحد</th><th>قیمت خرید</th><th>قیمت هر واحد</th><th>عملیات</th></tr></thead><tbody id="materialRows"></tbody></table></div><div id="noMaterials" class="empty">هنوز ماده‌ای ثبت نشده است.</div></div>
+</section>
+<section id="products" class="panel">
+<div class="card"><h2>ثبت آیتم منو و دستور تهیه</h2><div class="grid">
+<div class="field"><label>نام آیتم</label><input id="pName" placeholder="مثلاً چیزبرگر"></div>
+<div class="field"><label>قیمت فروش (تومان)</label><input id="pSale" type="number" min="0" step="any" placeholder="مثلاً ۱۸۰۰۰۰"></div>
+<div class="field"><label>تعداد فروش مورد انتظار ماهانه (اختیاری)</label><input id="pMonthly" type="number" min="0" step="any" placeholder="مثلاً ۱۲۰"></div>
+</div><h2 style="margin-top:20px">مواد مصرفی در هر پرس</h2><div id="recipeLines"></div><div class="actions"><button class="soft" onclick="addRecipeLine()">＋ افزودن ماده به دستور</button></div>
+<div class="actions"><button class="primary" onclick="saveProduct()">ذخیره آیتم منو</button><button class="neutral" onclick="resetProductForm()">پاک کردن فرم</button><span class="muted" id="pEditHint"></span></div></div>
+<div class="card"><h2>آیتم‌های ثبت‌شده</h2><div class="table-wrap"><table><thead><tr><th>نام آیتم</th><th>هزینه مواد</th><th>سهم سربار</th><th>بهای تمام‌شده</th><th>قیمت فروش</th><th>سود</th><th>عملیات</th></tr></thead><tbody id="productRows"></tbody></table></div><div id="noProductList" class="empty">هنوز آیتمی ثبت نشده است.</div></div>
+</section>
+<section id="expenses" class="panel">
+<div class="card"><h2>هزینه‌ها رستوران</h2><p class="muted">حقوق کارکنان، اجاره، آب، برق، گاز، اینترنت، بسته‌بندی و هر هزینه ثابت یا جاری دیگر را ثبت کنید.</p>
+<div class="grid"><div class="field"><label>عنوان هزینه</label><input id="eName" placeholder="مثلاً حقوق کارکنان"></div><div class="field"><label>مبلغ ماهانه (تومان)</label><input id="eAmount" type="number" min="0" step="any" placeholder="مثلاً ۳۰۰۰۰۰۰۰"></div></div><div class="actions"><button class="primary" onclick="addExpense()">ثبت هزینه</button></div></div>
+<div class="card"><h2>هزینه‌ها</h2><div class="table-wrap"><table><thead><tr><th>عنوان</th><th>مبلغ ماهانه</th><th>عملیات</th></tr></thead><tbody id="expenseRows"></tbody></table></div><div class="row" style="padding-top:12px"><strong>جمع کل هزینه‌ها</strong><strong id="expenseTotal">۰ تومان</strong></div>
+<div class="field" style="max-width:360px;margin-top:18px"><label>کل تعداد پرس قابل فروش در ماه (برای تقسیم سربار)</label><input id="monthlyServings" type="number" min="1" step="any" value="1000" onchange="saveSettings();render()"></div>
+<p class="muted">این عدد باید مجموع پرس‌های تمام آیتم‌های منو در یک ماه باشد، نه تعداد هر غذای جداگانه. اگر برای هر غذا تعداد فروش ماهانه وارد کنید، برنامه آن‌ها را جمع می‌زند؛ در غیر این صورت از عدد بالا استفاده می‌کند.</p></div>
+</section>
+<section id="backup" class="panel">
+<div class="card"><h2>پشتیبان‌گیری و انتقال اطلاعات</h2><p class="muted">اطلاعات در همین مرورگر و روی همین دستگاه ذخیره می‌شود. برای جلوگیری از پاک شدن اطلاعات، هر چند وقت یک‌بار خروجی پشتیبان بگیرید.</p><div class="actions"><button class="primary" onclick="exportData()">دانلود فایل پشتیبان</button><label class="tab" for="importFile">بازیابی از فایل</label><input id="importFile" type="file" accept=".json,application/json" style="display:none" onchange="importData(event)"></div><p class="muted">برای استفاده روی دستگاه دیگر، فایل پشتیبان را آنجا وارد کنید. این نسخه نیاز به سرور یا حساب کاربری ندارد.</p></div>
+<div class="card"><h2>انتشار روی GitHub Pages</h2><ol><li>در GitHub یک Repository جدید بسازید.</li><li>فایل <b>index.html</b> را در ریشه مخزن آپلود کنید.</li><li>از بخش Settings → Pages، گزینه Deploy from a branch را انتخاب کنید.</li><li>Branch را روی main و پوشه را روی /(root) قرار دهید و Save کنید.</li><li>پس از چند دقیقه، لینک سایت در همان بخش نمایش داده می‌شود.</li></ol></div>
+</section>
+</main><footer>حساب‌یار رستوران · نسخه ۱.۰ · اطلاعات فقط در مرورگر شما ذخیره می‌شود</footer>
+<script>
+const $=id=>document.getElementById(id);
+let db=JSON.parse(localStorage.getItem('restoCostDB')||'{"materials":[],"products":[],"expenses":[],"monthlyServings":1000}');
+let editMaterial=null,editProduct=null,recipeDraft=[];
+const fmt=n=>Number(n||0).toLocaleString('fa-IR',{maximumFractionDigits:2});
+const money=n=>fmt(n)+' تومان';
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+function persist(){localStorage.setItem('restoCostDB',JSON.stringify(db))}
+function saveSettings(){db.monthlyServings=Math.max(1,Number($('monthlyServings').value)||1);persist()}
+function showTab(id){document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.tab[data-tab]').forEach(x=>x.classList.toggle('active',x.dataset.tab===id))}
+document.querySelectorAll('.tab[data-tab]').forEach(x=>x.addEventListener('click',()=>showTab(x.dataset.tab)));
+function addMaterial(){let name=$('mName').value.trim(),qty=Number($('mQty').value),price=Number($('mPrice').value),unit=$('mUnit').value;if(!name||qty<=0||price<0||$('mQty').value===''||$('mPrice').value===''){alert('نام، مقدار خرید و قیمت را درست وارد کنید.');return}
+let obj={id:editMaterial||uid(),name,qty,unit,price};if(editMaterial){db.materials=db.materials.map(x=>x.id===editMaterial?obj:x)}else db.materials.push(obj);editMaterial=null;$('mName').value=$('mQty').value=$('mPrice').value='';$('mEditHint').textContent='';persist();render()}
+function editMat(id){let x=db.materials.find(a=>a.id===id);editMaterial=id;$('mName').value=x.name;$('mQty').value=x.qty;$('mUnit').value=x.unit;$('mPrice').value=x.price;$('mEditHint').textContent='در حال ویرایش: '+x.name;showTab('materials')}
+function delMat(id){if(!confirm('این ماده حذف شود؟ در دستورهای غذایی نیز دیگر محاسبه نخواهد شد.'))return;db.materials=db.materials.filter(x=>x.id!==id);db.products.forEach(p=>p.recipe=p.recipe.filter(r=>r.materialId!==id));persist();render()}
+function addRecipeLine(materialId='',qty=''){let d=document.createElement('div');d.className='recipe-line';d.innerHTML='<select class="rMat"><option value="">انتخاب ماده اولیه</option>'+db.materials.map(m=>`<option value="${m.id}">${esc(m.name)} (${esc(m.unit)})</option>`).join('')+'</select><input class="rQty" type="number" min="0" step="any" placeholder="مقدار در هر پرس"><button class="danger" type="button" onclick="this.parentElement.remove()">حذف</button>';$('recipeLines').appendChild(d);d.querySelector('.rMat').value=materialId;d.querySelector('.rQty').value=qty}
+function resetProductForm(){editProduct=null;$('pName').value=$('pSale').value=$('pMonthly').value='';$('recipeLines').innerHTML='';$('pEditHint').textContent='';addRecipeLine()}
+function saveProduct(){let name=$('pName').value.trim(),sale=Number($('pSale').value)||0,monthly=Number($('pMonthly').value)||0,recipe=[...$('recipeLines').children].map(d=>({materialId:d.querySelector('.rMat').value,qty:Number(d.querySelector('.rQty').value)})).filter(r=>r.materialId&&r.qty>0);if(!name){alert('نام آیتم را وارد کنید.');return}if(!recipe.length){alert('حداقل یک ماده با مقدار مصرف معتبر اضافه کنید.');return}let p={id:editProduct||uid(),name,sale,monthly,recipe};if(editProduct)db.products=db.products.map(x=>x.id===editProduct?p:x);else db.products.push(p);persist();resetProductForm();render()}
+function editProd(id){let p=db.products.find(x=>x.id===id);editProduct=id;$('pName').value=p.name;$('pSale').value=p.sale;$('pMonthly').value=p.monthly||'';$('recipeLines').innerHTML='';p.recipe.forEach(r=>addRecipeLine(r.materialId,r.qty));$('pEditHint').textContent='در حال ویرایش: '+p.name;showTab('products')}
+function delProd(id){if(confirm('این آیتم حذف شود؟')){db.products=db.products.filter(x=>x.id!==id);persist();render()}}
+function addExpense(){let name=$('eName').value.trim(),amount=Number($('eAmount').value);if(!name||$('eAmount').value===''||amount<0){alert('عنوان و مبلغ معتبر وارد کنید.');return}db.expenses.push({id:uid(),name,amount});$('eName').value=$('eAmount').value='';persist();render()}
+function delExpense(id){db.expenses=db.expenses.filter(x=>x.id!==id);persist();render()}
+function materialCost(p){return p.recipe.reduce((s,r)=>{let m=db.materials.find(x=>x.id===r.materialId);return s+(m?m.price/m.qty*r.qty:0)},0)}
+function overheadTotal(){return db.expenses.reduce((s,e)=>s+e.amount,0)}
+function servings(){let declared=db.products.reduce((s,p)=>s+(Number(p.monthly)||0),0);return declared>0?declared:Math.max(1,Number(db.monthlyServings)||1)}
+function overheadPerServing(){return overheadTotal()/servings()}
+function render(){if($('monthlyServings'))$('monthlyServings').value=db.monthlyServings||1000;
+$('sMaterials').textContent=fmt(db.materials.length);$('sProducts').textContent=fmt(db.products.length);$('sOverhead').textContent=money(overheadPerServing());
+$('materialRows').innerHTML=db.materials.map(m=>`<tr><td>${esc(m.name)}</td><td>${fmt(m.qty)}</td><td>${esc(m.unit)}</td><td>${money(m.price)}</td><td>${money(m.price/m.qty)}</td><td><button class="soft" onclick="editMat('${m.id}')">ویرایش</button> <button class="danger" onclick="delMat('${m.id}')">حذف</button></td></tr>`).join('');$('noMaterials').style.display=db.materials.length?'none':'block';
+$('expenseRows').innerHTML=db.expenses.map(e=>`<tr><td>${esc(e.name)}</td><td>${money(e.amount)}</td><td><button class="danger" onclick="delExpense('${e.id}')">حذف</button></td></tr>`).join('');$('expenseTotal').textContent=money(overheadTotal());
+let rows=db.products.map(p=>{let mc=materialCost(p),oh=overheadPerServing(),total=mc+oh,profit=p.sale-total;return `<tr><td>${esc(p.name)}</td><td>${money(mc)}</td><td>${money(oh)}</td><td><b>${money(total)}</b></td><td>${money(p.sale)}</td><td style="color:${profit>=0?'#087443':'#b42318'}">${money(profit)}</td><td><button class="soft" onclick="editProd('${p.id}')">ویرایش</button> <button class="danger" onclick="delProd('${p.id}')">حذف</button></td></tr>`}).join('');
+$('productRows').innerHTML=rows;$('reportRows').innerHTML=db.products.map(p=>{let mc=materialCost(p),oh=overheadPerServing(),total=mc+oh;return `<tr><td>${esc(p.name)}</td><td>${money(mc)}</td><td>${money(oh)}</td><td><b>${money(total)}</b></td><td>${money(p.sale)}</td><td>${money(p.sale-total)}</td></tr>`}).join('');
+$('noProductList').style.display=db.products.length?'none':'block';$('noProducts').style.display=db.products.length?'none':'block'}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function exportData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='restaurant-cost-backup.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(ev){let f=ev.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.materials)||!Array.isArray(x.products)||!Array.isArray(x.expenses))throw 0;db=x;persist();render();alert('اطلاعات با موفقیت بازیابی شد.')}catch(e){alert('فایل پشتیبان معتبر نیست.')}};r.readAsText(f);ev.target.value=''}
+addRecipeLine();render();
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(err => {
+      console.error('Service worker registration failed:', err);
+    });
+  });
+}
+</script>
+</body></html>
